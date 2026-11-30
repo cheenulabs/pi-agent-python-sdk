@@ -12,7 +12,7 @@ a thin Node host. It uses the SDK transport envelope but is not a Pi RPC server;
 the RPC parity inventory does not apply to that host. The checkout supplies a thin Node host and async/sync Durable clients; the host is
 not bundled in the Python distribution. Pass an explicit `host_command`.
 
-Durable is pinned to published pi-durable **1.6.0**, exposed as
+Durable is pinned to published pi-durable **1.6.1**, exposed as
 `pi_agent.durable.TESTED_PI_DURABLE_VERSION` and checked against
 `compatibility.json`, all four host package pins and their lockfile versions by
 `scripts/check_durable.py`. Coding-agent baseline recording preserves the

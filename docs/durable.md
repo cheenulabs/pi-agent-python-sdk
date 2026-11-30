@@ -63,11 +63,11 @@ node durable-host/src/host.ts
 
 The host accepts JSONL on stdin and shuts down on EOF. It supports `hello`,
 `open`, `root`, `submit`, `wait`, `entries`, `abort`, `watch` and `unwatch`, with
-memory or SQLite storage and pinned upstream 1.6.0. The host is not bundled in
+memory or SQLite storage and pinned upstream 1.6.1. The host is not bundled in
 the Python wheel or sdist. The separate `durable` CI matrix covers Linux/macOS
 and Python 3.11/3.14 on Node 22, and is not a required merge gate. The owner
 explicitly chose to leave it out of `required.needs` (Q4); Windows Durable v0 is
-unsupported. `TESTED_PI_DURABLE_VERSION` and `compatibility.json` record 1.6.0.
+unsupported. `TESTED_PI_DURABLE_VERSION` and `compatibility.json` record 1.6.1.
 `scripts/check_durable.py` checks all four manifest/lock pins and that
 constant; coding-agent `--record` preserves the independent Durable record.
 The Latest Pi workflow uploads a non-blocking npm-latest drift report, and
@@ -83,8 +83,8 @@ must not implement agent, storage, or recovery logic. Existing `PiClient` and
 No existing module or class is moved or renamed.
 
 Pin `@earendil-works/pi-durable`, `@earendil-works/pi-ai`,
-`@earendil-works/pi-coding-agent`, and `@earendil-works/chord` to published **1.6.0**, matching upstream commit
-`faac585884ae2c013a6b1400f3e9e77f10b34bac`. Do not use unreleased main APIs.
+`@earendil-works/pi-coding-agent`, and `@earendil-works/chord` to published **1.6.1**, matching upstream commit
+`ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe`. Do not use unreleased main APIs.
 
 Before upgrading an existing SQLite database, stop its host and back it up.
 Upstream 1.6.0 writes `pi.tool` v4 and `pi.generation` v3 tasks; do not reopen
@@ -637,4 +637,4 @@ not provided (bring your own host). No live providers are used or certified by
 these tests.
 
 [#116]: https://github.com/cheenulabs/pi-agent-python-sdk/issues/116
-[upstream]: https://github.com/earendil-works/pi/tree/v1.6.0/packages/durable
+[upstream]: https://github.com/earendil-works/pi/tree/v1.6.1/packages/durable
