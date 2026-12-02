@@ -6,8 +6,48 @@ Pi 0.87.0. Reviewed patch: 2026-09-24, Pi 0.87.1. Reviewed update: 2026-10-02,
 Pi 1.0.0. Reviewed update: 2026-10-17, Pi 1.3.0. Reviewed update: 2026-10-23,
 Pi 1.4.0. Reviewed update: 2026-11-09, Pi 1.5.0. Reviewed patch: 2026-11-11,
 Pi 1.5.1. Reviewed patch: 2026-11-12, Pi 1.5.2. Reviewed update: 2026-11-20,
-Pi 1.6.0. Historical observations below
+Pi 1.6.0. Reviewed update: 2026-12-02, Pi 1.7.0. Historical observations below
 retain their original version/source; the coverage inventory includes the additions described here.
+
+## Pi 1.7.0 update
+
+Reviewed source is commit
+[`fb0fe823539f6d04850f6e34748c01f01f212e1f`](https://github.com/earendil-works/pi/tree/fb0fe823539f6d04850f6e34748c01f01f212e1f).
+Fourteen of 22 fingerprinted files changed. RPC declarations, TypeScript client,
+event serializer and command/event discriminators are unchanged: 33 commands,
+25 event discriminators, 11 session-entry variants, 44 shared command cases and
+43 event records. The shared corpus covers the additive optional metadata:
+`BashResult.fullOutputError`, `BashExecutionMessage.fullOutputError`,
+`Usage.imageOutput` and `ModelCost.imageOutput`. Image tokens are part of output;
+Python does not add them to totals or implement image generation.
+
+Reviewed changes and ownership:
+
+- `rpc-mode.ts`: handles SIGHUP on Windows and kills tracked detached bash children
+  before exit. Python retains its existing bounded subprocess cleanup.
+- `jsonl.ts` and `session-manager.ts`: scan only new chunks for line endings,
+  preserving LF/CRLF, fragmented UTF-8 and final unterminated records. Session
+  context construction avoids argument-count limits for very long histories.
+- `bash-executor.ts`, `messages.ts` and `agent-session.ts`: await full-output file
+  closure, retain the in-memory tail on save failure and expose its reason. Output
+  after command completion cannot mutate the result. Tool details/structured
+  output remain opaque JSON, including `full_output_error`.
+- `compaction.ts`: excluded bash output contributes no context estimate.
+- `extensions/types.ts`: dialog `blockedKind` is terminal status metadata, not
+  a new RPC UI field; response-hook documentation covers errors and retries.
+- `ai/types.ts`, `model-schema.ts` and `compat-schema.ts`: image usage/pricing,
+  classifier response IDs, Radius image/decision APIs, Google strict tools and
+  Bedrock reasoning replay metadata. Provider compatibility stays opaque JSON;
+  classification and generation remain outside this RPC client.
+- CLI/package/changelog: `--agent-dir`, terminal resume flags, 1.7.0 dependencies,
+  provider defaults and fixes. The 1.6.1 notice-settings migration and 1.7.0
+  telemetry removal affect upstream settings/extensions, not Python RPC APIs.
+  Pi owns authentication, caching, retry and terminal behavior.
+
+Advance the reviewed baseline, offline constant and installation guidance while
+keeping minimum 0.85.1 and the independent Durable record. Strict-version users
+must install Pi 1.7.0 separately; 1.6.0 remains allowed as untested by default.
+Credential-free validation does not certify live providers or publish a release.
 
 ## Pi 1.6.0 update
 
@@ -541,7 +581,7 @@ Represent stable result/message shapes with modest dataclasses or typed mappings
 - `ThinkingLevel`: `off|minimal|low|medium|high|xhigh|max`. Do not confuse pi-ai's ThinkingLevel (excludes off) with agent-core's union (includes off). `QueueMode`: `all|one-at-a-time`. `QueuedInputDisposition`: `handled|queued`. `PromptDisposition`: `handled|queued|started`. `CompactionReason`: `manual|threshold|overflow`.
 - `RpcSessionState`: model?:Model; thinkingLevel:ThinkingLevel; isStreaming:boolean; isCompacting:boolean; steeringMode:QueueMode; followUpMode:QueueMode; sessionFile?:string; sessionId:string; sessionName?:string; autoCompactionEnabled:boolean; messageCount:number; pendingMessageCount:number. There is no auto-retry state or full idle/settled flag. [State](https://github.com/earendil-works/pi/blob/d981de1229ef899957bbe968bc8dcda02a21f477/packages/coding-agent/src/modes/rpc/rpc-types.ts#L89).
 - `CompactionResult`: summary:string; firstKeptEntryId:string; tokensBefore:number; estimatedTokensAfter?:number; usage?:Usage; details?:JSON. [Source](https://github.com/earendil-works/pi/blob/d981de1229ef899957bbe968bc8dcda02a21f477/packages/coding-agent/src/core/compaction/compaction.ts#L88).
-- `BashResult`: output:string; exitCode?:number; cancelled:boolean; truncated:boolean; fullOutputPath?:string. Exit code is omitted if killed/cancelled, not guaranteed null. [Source](https://github.com/earendil-works/pi/blob/d981de1229ef899957bbe968bc8dcda02a21f477/packages/coding-agent/src/core/bash-executor.ts#L29).
+- `BashResult`: output:string; exitCode?:number; cancelled:boolean; truncated:boolean; fullOutputPath?:string; fullOutputError?:string (1.6.1). Exit code is omitted if killed/cancelled, not guaranteed null. [Source](https://github.com/earendil-works/pi/blob/d981de1229ef899957bbe968bc8dcda02a21f477/packages/coding-agent/src/core/bash-executor.ts#L29).
 - `SessionStats`: sessionFile?:string; sessionId:string; userMessages:number; assistantMessages:number; toolCalls:number; toolResults:number; totalMessages:number; tokens:{input,output,cacheRead,cacheWrite,total:number}; cost:number; contextUsage?:ContextUsage. `ContextUsage`: tokens:number|null; contextWindow:number; percent:number|null. [Stats](https://github.com/earendil-works/pi/blob/d981de1229ef899957bbe968bc8dcda02a21f477/packages/coding-agent/src/core/agent-session.ts#L270), [ContextUsage](https://github.com/earendil-works/pi/blob/d981de1229ef899957bbe968bc8dcda02a21f477/packages/coding-agent/src/core/extensions/types.ts#L290).
 - `RpcSlashCommand`: name:string; description?:string; source:`extension|prompt|skill`; sourceInfo:SourceInfo. `SourceInfo`: path:string; source:string; scope:`user|project|temporary`; origin:`package|top-level`; baseDir?:string; changelogPath?:string (1.5.0). Skill names have `skill:` prefix. [Source metadata](https://github.com/earendil-works/pi/blob/d981de1229ef899957bbe968bc8dcda02a21f477/packages/coding-agent/src/core/source-info.ts#L1).
 
@@ -553,7 +593,7 @@ Source: [content and message definitions](https://github.com/earendil-works/pi/b
 - `ThinkingContent`: type:"thinking"; thinking:string; thinkingSignature?:string; redacted?:boolean.
 - `ImageContent`: type:"image"; data:string (base64); mimeType:string.
 - `ToolCall`: type:"toolCall"; id:string; name:string; arguments:object of JSON; thoughtSignature?:string; namespace?:string; argumentsError?:string.
-- `Usage`: input:number; output:number; cacheRead:number; cacheWrite:number; cacheWrite1h?:number; reasoning?:number; totalTokens:number; cost:{input,output,cacheRead,cacheWrite,total:number,totalFromProvider?:boolean}. Reasoning is already included in output; don't double count.
+- `Usage`: input:number; output:number; cacheRead:number; cacheWrite:number; cacheWrite1h?:number; reasoning?:number; imageOutput?:number (1.7.0, subset of output); totalTokens:number; cost:{input,output,cacheRead,cacheWrite,total:number,totalFromProvider?:boolean}. Reasoning is already included in output; don't double count.
 - `StopReason`: `pending|stop|length|toolUse|error|aborted|deferred`.
 - `DeferredHandle`: provider:string; modelId:string; api:string; id:string; expiresAt?:number; pollAfterMs?:number; data?:JSON.
 - `AssistantMessageDiagnostic`: type:string; timestamp:number; error?:{name?:string,message:string,stack?:string,code?:string|number}; details?:object of JSON.
@@ -563,7 +603,7 @@ Source: [content and message definitions](https://github.com/earendil-works/pi/b
 - `ToolResultMessage`: role:"toolResult"; toolCallId:string; toolName:string; content:(TextContent|ImageContent)[]; details?:JSON; usage?:Usage; nestedCalls?:NestedToolCalls; addedToolNames?:string[] (legacy 0.85.1); isError:boolean; timestamp:number; durationMs?:number.
 - `NestedToolCallRecord` (1.0.0): id:string; name:string; arguments?:object of JSON; argumentsBytes?:number; status:`ok|error|unfinished`; durationMs?:number; error?:string.
 - `NestedToolCalls` (1.0.0): calls:NestedToolCallRecord[]; complete:boolean. Preserve the recorded nested calls, including incomplete records; Python does not execute or reconstruct them.
-- `BashExecutionMessage`: role:"bashExecution"; command:string; output:string; exitCode?:number; cancelled:boolean; truncated:boolean; fullOutputPath?:string; timestamp:number; excludeFromContext?:boolean.
+- `BashExecutionMessage`: role:"bashExecution"; command:string; output:string; exitCode?:number; cancelled:boolean; truncated:boolean; fullOutputPath?:string; fullOutputError?:string (1.6.1); timestamp:number; excludeFromContext?:boolean.
 - `CustomMessage`: role:"custom"; customType:string; content:string or (TextContent|ImageContent)[]; display:boolean; details?:JSON; timestamp:number.
 - `BranchSummaryMessage`: role:"branchSummary"; summary:string; fromId:string|null; timestamp:number.
 - `CompactionSummaryMessage`: role:"compactionSummary"; summary:string; tokensBefore:number; timestamp:number.
@@ -619,14 +659,15 @@ promptCache?:{short?:number,long?:number}. `ModelInputLimits` has optional
 and `maxPerRequest`. `resize` has optional `maxWidth`, `maxHeight`, `maxBytes`,
 and `jpegQuality`.
 
-`ModelCost`: input,output,cacheRead,cacheWrite:number (USD per million tokens); tiers?:[{inputTokensAbove:number,input:number,output:number,cacheRead:number,cacheWrite:number}]. `thinkingLevelMap` missing keys mean provider defaults; null marks unsupported levels. Keep both states distinct.
+`ModelCost`: input,output,cacheRead,cacheWrite:number (USD per million tokens); imageOutput?:number (1.7.0); tiers?:[{inputTokensAbove:number,input:number,output:number,cacheRead:number,cacheWrite:number}]. `thinkingLevelMap` missing keys mean provider defaults; null marks unsupported levels. Keep both states distinct.
 
 The complete provider compatibility object should remain accessible as a typed JSON mapping, rather than duplicating Pi's provider implementation. Current declared field inventory follows; every listed field is optional. [Provider compatibility definitions](https://github.com/earendil-works/pi/blob/71023aec1546d6d677a65669c5665c0927ce0dd0/packages/ai/src/providers/compat-schema.ts).
 
 - OpenAI completions boolean fields: supportsStore, supportsDeveloperRole, supportsReasoningEffort, supportsUsageInStreaming, supportsFinishReason, requiresToolResultName, requiresAssistantAfterToolResult, requiresThinkingAsText, requiresReasoningContentOnAssistantMessages, zaiToolStream, supportsThinkingTokenBudget, supportsOpenAIGrammarTools, supportsMidConvoSystemMessages, supportsMidConvoToolAdditions, supportsStrictMode, sendSessionAffinityHeaders, supportsLongCacheRetention. Other fields: maxTokensField:`max_completion_tokens|max_tokens`; thinkingFormat:`openai|openrouter|deepseek|together|baseten|zai|qwen|chat-template|qwen-chat-template|string-thinking|ant-ling`; chatTemplateKwargs/chatTemplateArgs: maps of string/number/boolean/null or {$var:`thinking.enabled|thinking.effort|thinking.budget`,omitWhenOff?:boolean}; openRouterRouting:OpenRouterRouting; vercelGatewayRouting:VercelGatewayRouting; thinkingTokenBudgetField:`thinking_token_budget|thinking_budget|thinking_budget_tokens`; cacheControlFormat:"anthropic"; sessionAffinityFormat:`openai|openai-nosession|openrouter`; vllmPriority:number.
 - OpenAI responses boolean fields: supportsDeveloperRole, supportsLongCacheRetention, supportsStrictMode, supportsOpenAIGrammarTools, supportsAdditionalTools, supportsToolSearch, supportsExplicitPromptCacheMode, supportsMidConvoSystemMessages, supportsMidConvoEffort, supportsMaxOutputTokens; plus sessionAffinityFormat as above.
 - Anthropic boolean fields: supportsEagerToolInputStreaming, supportsLongCacheRetention, sendSessionAffinityHeaders, supportsCacheControlOnTools, supportsTemperature, forceAdaptiveThinking, allowEmptySignature, supportsStrictTools, supportsMidConvoEffort, supportsMidConvoSystemMessages, supportsMidConvoToolChanges; sessionAffinityFormat?:"openrouter"; allowedFallbackModels?:[{provider:string,model:string,cost:ModelCost}] (retain raw JSON; no Python provider logic).
-- Bedrock: supportsStrictMode?:boolean.
+- Bedrock: supportsStrictMode?,supportsReasoningReplay?:boolean.
+- Google Generative AI/Vertex: supportsStrictMode?:boolean.
 - Mistral conversations: supportsMidConvoSystemMessages?,supportsStrictMode?:boolean.
 - OpenRouterRouting: allow_fallbacks?,require_parameters?,zdr?,enforce_distillable_text?:boolean; data_collection?:`deny|allow`; order?,only?,ignore?,quantizations?:string[]; sort?:string or {by?:string,partition?:string|null}; max_price?:{prompt?,completion?,image?,audio?,request?:number|string}; preferred_min_throughput?,preferred_max_latency?:number or {p50?,p75?,p90?,p99?:number}.
 - VercelGatewayRouting: only?:string[]; order?:string[].

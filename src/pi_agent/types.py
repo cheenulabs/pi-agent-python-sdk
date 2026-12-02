@@ -73,6 +73,7 @@ class Usage(TypedDict):
     cacheWrite: float
     cacheWrite1h: NotRequired[float]
     reasoning: NotRequired[float]
+    imageOutput: NotRequired[float]
     totalTokens: float
     cost: UsageCost
 
@@ -185,6 +186,7 @@ class BashExecutionMessage(TypedDict):
     cancelled: bool
     truncated: bool
     fullOutputPath: NotRequired[str]
+    fullOutputError: NotRequired[str]
     timestamp: float
     excludeFromContext: NotRequired[bool]
 
@@ -236,6 +238,7 @@ class ModelCostTier(ModelCostRates):
 
 
 class ModelCost(ModelCostRates):
+    imageOutput: NotRequired[float]
     tiers: NotRequired[list[ModelCostTier]]
 
 
@@ -313,6 +316,7 @@ class BashResult(TypedDict):
     cancelled: bool
     truncated: bool
     fullOutputPath: NotRequired[str]
+    fullOutputError: NotRequired[str]
 
 
 class ContextUsage(TypedDict):

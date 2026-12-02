@@ -293,7 +293,7 @@ and `set_session_name()` follows Pi's trimming and nonempty-name rules.
 
 | Method | Return | Meaning |
 |---|---|---|
-| `bash(command, *, exclude_from_context=None)` | `BashResult` | Output, optional exit code, cancellation/truncation flags, and optional full-output path |
+| `bash(command, *, exclude_from_context=None)` | `BashResult` | Output, optional exit code, cancellation/truncation flags, and optional full-output path or `fullOutputError` |
 | `abort_bash()` | `None` | Abort Pi's active bash execution |
 | `get_commands()` | `list[SlashCommand]` | Commands from extensions, prompt templates, and skills, including their `sourceInfo` |
 
@@ -358,6 +358,12 @@ A true billing flag identifies a provider-reported total; false or absent means
 an estimate. Components remain estimates even when the total is billed. These
 fields remain ordinary wire metadata; the SDK does not infer billing provenance
 or replace the supplied total with a sum of components.
+
+Pi 1.7.0 adds optional `BashResult.fullOutputError` and
+`BashExecutionMessage.fullOutputError` when truncated output could not be saved.
+`Usage.imageOutput` is a subset of output tokens, not an additional token total;
+`ModelCost.imageOutput` is the image output rate when supplied. These fields
+remain wire metadata; the SDK does not add image-generation or pricing logic.
 
 These wire annotations and `RunResult` do not validate an assistant's answer
 against a Pydantic model or JSON schema. `RunResult.text` is ordinary text; parse
