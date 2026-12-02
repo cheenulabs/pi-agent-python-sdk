@@ -122,6 +122,21 @@ def test_provider_billing_flag_is_preserved_as_wire_metadata(reported: bool) -> 
     assert event.raw["usage"]["cost"]["totalFromProvider"] is reported
 
 
+@pytest.mark.parametrize(
+    ("wire_type", "field", "value_type"),
+    [
+        (types.BashResult, "fullOutputError", str),
+        (types.BashExecutionMessage, "fullOutputError", str),
+        (types.Usage, "imageOutput", float),
+        (types.ModelCost, "imageOutput", float),
+    ],
+)
+def test_pi_17_metadata_is_optional(wire_type: Any, field: str, value_type: Any) -> None:
+    annotation = get_type_hints(wire_type, include_extras=True)[field]
+    assert get_origin(annotation) is NotRequired
+    assert get_args(annotation) == (value_type,)
+
+
 def test_timeout_retains_uncertainty_metadata() -> None:
     error = PiTimeoutError("Deadline", "prompt", "request-1")
     assert isinstance(error, TimeoutError)

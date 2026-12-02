@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Advance the tested coding-agent baseline to Pi 1.7.0; minimum remains 0.85.1.
+  Strict-version users must install Pi 1.7.0 separately. The independent
+  Durable baseline is unchanged. Pi owns its notice-settings migration and
+  telemetry removal; no Python RPC migration is required.
+- Add optional wire annotations for bash `fullOutputError` and usage/model-cost
+  `imageOutput`, preserving upstream metadata without changing usage totals.
+
 ## 0.4.0
 
 ### Added
