@@ -6,8 +6,49 @@ Pi 0.87.0. Reviewed patch: 2026-09-24, Pi 0.87.1. Reviewed update: 2026-10-02,
 Pi 1.0.0. Reviewed update: 2026-10-17, Pi 1.3.0. Reviewed update: 2026-10-23,
 Pi 1.4.0. Reviewed update: 2026-11-09, Pi 1.5.0. Reviewed patch: 2026-11-11,
 Pi 1.5.1. Reviewed patch: 2026-11-12, Pi 1.5.2. Reviewed update: 2026-11-20,
-Pi 1.6.0. Reviewed update: 2026-12-02, Pi 1.7.0. Historical observations below
+Pi 1.6.0. Reviewed update: 2026-12-02, Pi 1.7.0. Reviewed update: 2026-12-04,
+Pi 1.8.0. Historical observations below
 retain their original version/source; the coverage inventory includes the additions described here.
+
+## Pi 1.8.0 update
+
+Reviewed source is commit
+[`867444aa64f64a5dd69efe74a620530fa5fd37ea`](https://github.com/earendil-works/pi/tree/867444aa64f64a5dd69efe74a620530fa5fd37ea).
+Seven of 22 fingerprinted files changed. RPC declarations, dispatch, TypeScript
+client, JSONL framing, serializer and message/session shapes are unchanged:
+33 commands, 25 event discriminators, 11 session-entry variants, 44 shared command
+cases and 43 event records. No Python wire fields or parity fixtures need changes.
+
+Reviewed changes and ownership:
+
+- `agent-session.ts`: same-tick prompts recheck streaming after asynchronous
+  preparation/authentication and queue according to existing streaming behavior.
+  Extension `appendUsage()` emits `entry_appended` with the existing usage shape;
+  session totals include it, but Python run usage remains assistant-only. Tree
+  navigation resolves the target before summarization, including abandoned user
+  messages; tree navigation itself has no RPC command.
+- `session-manager.ts` and `agent-session-runtime.ts`: distinguish custom session
+  storage from default storage, defer directory creation until writes, preserve
+  custom storage across session replacement, and retain the active cwd for forks.
+  Opening a session file without custom storage now uses its cwd's default
+  directory for subsequent new/fork/clone files, not the opened file's folder.
+  Callers needing custom storage should explicitly pass `--session-dir` through
+  `extra_args`; Python does not recreate Pi session-path policy.
+- `extensions/types.ts`: adds `appendUsage()` and its handler, not a new RPC
+  command or event discriminator.
+- `ai/types.ts`: adds an image API name and session IDs to classifier/image
+  generation options. These are not RPC interfaces; provider IDs remain strings.
+- Package/changelog: 1.8.0 pins, new `pi-schema` dependency, cross-spawn/minimatch
+  security fixes, MCP revision support and provider/TUI fixes. Windows extensions
+  spawning `getShellConfig()` must use the new environment command transport.
+  Custom OpenRouter chat-image configurations must rename `openrouter-images`
+  to `openrouter-chat-images`; stored 1.7.0 image models migrate on load. Neither
+  API is invoked by the Python RPC client or its isolated test extension.
+
+Advance the baseline, offline constant and installation guidance; preserve
+minimum 0.85.1 and the independent Durable 1.7.0 record. Strict-version users
+must install Pi 1.8.0 separately; 1.7.0 remains allowed as untested by default.
+Credential-free validation does not certify live providers or publish a release.
 
 ## Pi 1.7.0 update
 
@@ -526,7 +567,7 @@ Sources: [AgentEvent](https://github.com/earendil-works/pi/blob/d981de1229ef8999
 Tool `args`, `partialResult`, and `result` are explicitly `any` upstream. Model them as JSON, retaining the whole payload. The normal AgentToolResult shape is `{content:(TextContent|ImageContent)[], details:JSON, usage?:Usage, structuredContent?:JSON, isError?:boolean, terminate?:boolean}`, but that must not become a mandatory schema for every extension result. [AgentToolResult](https://github.com/earendil-works/pi/blob/71023aec1546d6d677a65669c5665c0927ce0dd0/packages/agent/src/types.ts).
 
 `entry_appended` is declared with a general SessionEntry payload, but the
-pinned runtime emits it from the extension `appendEntry` action. It is not
+pinned runtime emits it from extension `appendEntry` and `appendUsage` actions. It is not
 a complete change feed for all persisted messages, settings, and compactions.
 Use `get_entries`/`get_tree` for authoritative session entries.
 [Emission site](https://github.com/earendil-works/pi/blob/d981de1229ef899957bbe968bc8dcda02a21f477/packages/coding-agent/src/core/agent-session.ts#L2597).
