@@ -4,10 +4,12 @@
 
 ### Changed
 
-- Advance the tested coding-agent baseline to Pi 1.7.0; minimum remains 0.85.1.
-  Strict-version users must install Pi 1.7.0 separately. The independent
-  Durable baseline is unchanged. Pi owns its notice-settings migration and
-  telemetry removal; no Python RPC migration is required.
+- Advance the tested coding-agent baseline to Pi 1.8.0; minimum remains 0.85.1.
+  Strict-version users must install Pi 1.8.0 separately. The independent
+  Durable baseline is unchanged. Pi owns its settings migrations, telemetry
+  removal and session storage fixes; no Python RPC migration is required.
+  Pass an explicit `--session-dir` through `extra_args` when new/fork/clone
+  files must remain in custom storage after opening a session file.
 - Add optional wire annotations for bash `fullOutputError` and usage/model-cost
   `imageOutput`, preserving upstream metadata without changing usage totals.
 
