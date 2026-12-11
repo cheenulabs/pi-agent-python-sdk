@@ -4,30 +4,30 @@
     "upstreamCommit": "fb0fe823539f6d04850f6e34748c01f01f212e1f"
   },
   "minimumVersion": "0.85.1",
-  "testedVersion": "1.8.0",
-  "upstreamCommit": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
+  "testedVersion": "1.9.1",
+  "upstreamCommit": "85d8aa1104042064da11f68c1f77cbd931dbb769",
   "sourceSha256": {
     "packages/coding-agent/src/modes/rpc/rpc-types.ts": "be06a1d53916e03e9274cce9e4833692b235494e4047f1f7139d7f0147daae1a",
     "packages/coding-agent/src/modes/rpc/rpc-mode.ts": "20852b502143024ee37324bb9e2c012f9193e1b210a91bf81337881461761b2d",
     "packages/coding-agent/src/modes/rpc/rpc-client.ts": "a34c9eb4937bf3b526128c9a2032cc3295504996a14bf204e4a17e5bb55dcf7f",
     "packages/coding-agent/src/modes/rpc/jsonl.ts": "169807289ffd9956f7f8237a2ad0fa369370b93bd766fc90538cc3a10ccdb23b",
     "packages/coding-agent/src/modes/json-event.ts": "87f6fa86cd73b817470062f5ab0a99c790d0c0e222e25979b96bfcd157e119bf",
-    "packages/coding-agent/src/core/agent-session.ts": "16f06a9ecf3ff967352d607a9fbb43310411ba3101fee1f9d1a7ca2cabe82774",
+    "packages/coding-agent/src/core/agent-session.ts": "4c52bcaf4eb5d86157d90940e93e0549cea9c08f1032b72316b41071f13d6c8e",
     "packages/coding-agent/src/core/session-manager.ts": "18793b5463b045bebfb6af03a5426c964911ca20490e04f6105366ef15928708",
     "packages/coding-agent/src/core/messages.ts": "eaac9278be6dc849585a3f87394d337e65675e9860257c1f297e459e86374416",
     "packages/coding-agent/src/core/bash-executor.ts": "e43a1f22181a77cff5c0c90a7c840d033cb0aeafcc1be011a60223c19e13c63c",
     "packages/coding-agent/src/core/source-info.ts": "ad2d4ca1e364c4e3a0c2e113a047d5dbee1a2897d2eeb0d666b5b3fc2e3d51b1",
     "packages/coding-agent/src/core/compaction/compaction.ts": "d864d565e4f085a2783d32b548aa7a66f1e932e21afa8359f262b9da8e3fef3c",
     "packages/coding-agent/src/core/compaction/index.ts": "f82bde781410ae1a638989ff91bde9cc7045341a76bb9757de2ea6beea4c077d",
-    "packages/coding-agent/src/core/extensions/types.ts": "088433dfc47dee291a54bd3f993fcdcd1abbf4f81d76495ab534c52f4470fc9f",
+    "packages/coding-agent/src/core/extensions/types.ts": "7aab32f58af58a11099a1fc9fdadab2172fae66bcb8d309c406f2a1d9ee8620d",
     "packages/coding-agent/src/core/agent-session-runtime.ts": "3f4d9c062f822e6d512bb7b949c0a474fd81d8a71a3bb5c03342cf9422114a1a",
     "packages/coding-agent/src/cli/args.ts": "9675e9b4a3d6ebdeceb3707ad814c8007f55505f0d14d623a71614e2f983df70",
-    "packages/coding-agent/package.json": "c6cea1d1b7290cd596285ca4037deccb9c9a1e68ed801daa80ba6faea12874e8",
+    "packages/coding-agent/package.json": "90bd1265da6779a1619516d314ab25b9d8e2ee182ff4a5aab92b5700e90dd711",
     "packages/agent/src/types.ts": "6ad1a3e1ea6cfa0770421aca9a23726061d8d31fdeb5c17c8acd5d7cea0e74b1",
     "packages/agent/src/agent-loop.ts": "a2c7dc92644bae8655a263e1f5b6ecca6a0d3057002f978e709ed27ec8dd5a92",
-    "packages/ai/src/types.ts": "c9622b3c594eb1363b6ac73cf45efb13e6b1ac44ac13cd9cc8a53f57261e2fe8",
+    "packages/ai/src/types.ts": "c5b8184d7665c75fc10b499377df3ae997f159670caa75bd88565fd1264e2aac",
     "packages/ai/src/providers/model-schema.ts": "039a0271ccd6f100ed8e986cf0f1ead7dce66c5f7f018b042f79362b8852addd",
     "packages/ai/src/providers/compat-schema.ts": "3cb6e288ac13ad0b9f80d6ca3e6e124ecfd4f4d39f6ccd523ca060b86994b566",
-    "packages/coding-agent/CHANGELOG.md": "df2fb63b1001da7be026f368de0fb6055230e881125fe84619d92c184d137de3"
+    "packages/coding-agent/CHANGELOG.md": "880b4f3d1afd228b00e095658fcbc4cc95f8aa2f9375a915bcf5ebcfd345b220"
   }
 }
