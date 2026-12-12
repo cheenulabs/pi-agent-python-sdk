@@ -91,8 +91,9 @@ def test_explicit_command_argv():
         ("1.5.2", False, False, ("1.5.2", "untested")),
         ("1.6.0", False, False, ("1.6.0", "untested")),
         ("1.7.0", False, False, ("1.7.0", "untested")),
-        ("1.8.0", False, False, ("1.8.0", "tested")),
-        ("1.8.0", True, False, ("1.8.0", "tested")),
+        ("1.8.0", False, False, ("1.8.0", "untested")),
+        ("1.9.1", False, False, ("1.9.1", "tested")),
+        ("1.9.1", True, False, ("1.9.1", "tested")),
         ("custom", False, True, (None, "unknown")),
     ],
 )

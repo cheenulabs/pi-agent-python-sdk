@@ -4,8 +4,8 @@
 
 ### Changed
 
-- Advance the tested coding-agent baseline to Pi 1.8.0; minimum remains 0.85.1.
-  Strict-version users must install Pi 1.8.0 separately. The independent
+- Advance the tested coding-agent baseline to Pi 1.9.1; minimum remains 0.85.1.
+  Strict-version users must install Pi 1.9.1 separately. The independent
   Durable baseline is unchanged. Pi owns its settings migrations, telemetry
   removal and session storage fixes; no Python RPC migration is required.
   Pass an explicit `--session-dir` through `extra_args` when new/fork/clone

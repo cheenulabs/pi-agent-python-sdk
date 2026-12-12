@@ -7,8 +7,39 @@ Pi 1.0.0. Reviewed update: 2026-10-17, Pi 1.3.0. Reviewed update: 2026-10-23,
 Pi 1.4.0. Reviewed update: 2026-11-09, Pi 1.5.0. Reviewed patch: 2026-11-11,
 Pi 1.5.1. Reviewed patch: 2026-11-12, Pi 1.5.2. Reviewed update: 2026-11-20,
 Pi 1.6.0. Reviewed update: 2026-12-02, Pi 1.7.0. Reviewed update: 2026-12-04,
-Pi 1.8.0. Historical observations below
+Pi 1.8.0. Reviewed update: 2026-12-11, Pi 1.9.1. Historical observations below
 retain their original version/source; the coverage inventory includes the additions described here.
+
+## Pi 1.9.1 update
+
+Reviewed source is commit
+[`85d8aa1104042064da11f68c1f77cbd931dbb769`](https://github.com/earendil-works/pi/tree/85d8aa1104042064da11f68c1f77cbd931dbb769).
+Five of 22 fingerprinted files changed. RPC declarations, dispatch, TypeScript
+client, JSONL framing, serializer and message/session shapes are unchanged:
+33 commands, 25 event discriminators, 11 session-entry variants, 44 shared command
+cases and 43 event records. No Python RPC methods or parity fixtures need changes.
+
+Reviewed changes and ownership:
+
+- `agent-session.ts`: system prompts name the current model and follow model
+  switches; extension tool discovery adds `outputSchema`. Neither adds an RPC
+  command or changes a response shape.
+- `extensions/types.ts`: exports the system prompt model type, documents codemode
+  `api()` lookup and shares provider configuration types with the runtime.
+  Provider configuration and extension tool discovery are not Python RPC APIs.
+- `ai/types.ts`: adds Google Interactions/AI Ultra identifiers and optional model
+  `rank`/`label` metadata. Provider/API IDs remain strings; model dictionaries
+  preserve these additional fields without Python interpretation.
+- Package/changelog: 1.9.1 dependency pins, Google AI Ultra sign-in, codemode
+  lookup/prompt changes, ranked model selection, Radius memberships and its
+  `deepseek-v4.1-flash` default (retiring `balanced`), export usage accounting,
+  TUI performance, Bun update and MCP process shutdown fixes. These remain
+  upstream behavior; the isolated RPC tests do not use live providers.
+
+Advance the baseline, offline constant and installation guidance; preserve
+minimum 0.85.1 and the independent Durable 1.7.0 record. Strict-version users
+must install Pi 1.9.1 separately; 1.8.0 remains allowed as untested by default.
+No Python runtime or public-interface changes are required.
 
 ## Pi 1.8.0 update
 
