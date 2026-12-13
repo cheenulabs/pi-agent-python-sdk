@@ -63,11 +63,11 @@ node durable-host/src/host.ts
 
 The host accepts JSONL on stdin and shuts down on EOF. It supports `hello`,
 `open`, `root`, `submit`, `wait`, `entries`, `abort`, `watch` and `unwatch`, with
-memory or SQLite storage and pinned upstream 1.7.0. The host is not bundled in
+memory or SQLite storage and pinned upstream 1.8.0. The host is not bundled in
 the Python wheel or sdist. The separate `durable` CI matrix covers Linux/macOS
 and Python 3.11/3.14 on Node 22, and is not a required merge gate. The owner
 explicitly chose to leave it out of `required.needs` (Q4); Windows Durable v0 is
-unsupported. `TESTED_PI_DURABLE_VERSION` and `compatibility.json` record 1.7.0.
+unsupported. `TESTED_PI_DURABLE_VERSION` and `compatibility.json` record 1.8.0.
 `scripts/check_durable.py` checks all four manifest/lock pins and that
 constant; coding-agent `--record` preserves the independent Durable record.
 The Latest Pi workflow uploads a non-blocking npm-latest drift report, and
@@ -83,12 +83,20 @@ must not implement agent, storage, or recovery logic. Existing `PiClient` and
 No existing module or class is moved or renamed.
 
 Pin `@earendil-works/pi-durable`, `@earendil-works/pi-ai`,
-`@earendil-works/pi-coding-agent`, and `@earendil-works/chord` to published **1.7.0**, matching upstream commit
-`fb0fe823539f6d04850f6e34748c01f01f212e1f`. Do not use unreleased main APIs.
+`@earendil-works/pi-coding-agent`, and `@earendil-works/chord` to published **1.8.0**, matching upstream commit
+`867444aa64f64a5dd69efe74a620530fa5fd37ea`. Do not use unreleased main APIs.
 
 Before upgrading an existing SQLite database, stop its host and back it up.
 Upstream 1.6.0 writes `pi.tool` v4 and `pi.generation` v3 tasks; do not reopen
-that database with an older host. To roll back, restore the pre-upgrade backup
+that database with an older host. Upstream 1.8.0 migrates `SqliteStorage` to
+schema version 3, storing indexed strings (task kinds, request IDs, document
+kinds and keys) as plain text; an older host cannot reopen a migrated database.
+The migration refuses databases whose indexed strings contain NUL or lone UTF-16
+surrogates. New request IDs must also be non-empty, well-formed text without
+those characters; upstream rejection propagates as `PiCommandError`. Existing
+keys containing them cannot be recovered by changing the request ID: that would
+submit different work. Keep the original database with its matching older host
+until the data can be handled safely. To roll back, restore the pre-upgrade backup
 with its matching pinned checkout. The SDK adds no storage migration or downgrade
 logic. Upstream tool-result `durationMs` now measures the whole task lifetime,
 including hooks, parks, crash downtime and reruns, rather than the last execution
@@ -637,4 +645,4 @@ not provided (bring your own host). No live providers are used or certified by
 these tests.
 
 [#116]: https://github.com/cheenulabs/pi-agent-python-sdk/issues/116
-[upstream]: https://github.com/earendil-works/pi/tree/v1.7.0/packages/durable
+[upstream]: https://github.com/earendil-works/pi/tree/v1.8.0/packages/durable
