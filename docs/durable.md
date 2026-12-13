@@ -90,7 +90,13 @@ Before upgrading an existing SQLite database, stop its host and back it up.
 Upstream 1.6.0 writes `pi.tool` v4 and `pi.generation` v3 tasks; do not reopen
 that database with an older host. Upstream 1.8.0 migrates `SqliteStorage` to
 schema version 3, storing indexed strings (task kinds, request IDs, document
-kinds and keys) as plain text; an older host cannot reopen a migrated database. To roll back, restore the pre-upgrade backup
+kinds and keys) as plain text; an older host cannot reopen a migrated database.
+The migration refuses databases whose indexed strings contain NUL or lone UTF-16
+surrogates. New request IDs must also be non-empty, well-formed text without
+those characters; upstream rejection propagates as `PiCommandError`. Existing
+keys containing them cannot be recovered by changing the request ID: that would
+submit different work. Keep the original database with its matching older host
+until the data can be handled safely. To roll back, restore the pre-upgrade backup
 with its matching pinned checkout. The SDK adds no storage migration or downgrade
 logic. Upstream tool-result `durationMs` now measures the whole task lifetime,
 including hooks, parks, crash downtime and reruns, rather than the last execution
