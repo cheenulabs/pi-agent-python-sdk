@@ -63,11 +63,11 @@ node durable-host/src/host.ts
 
 The host accepts JSONL on stdin and shuts down on EOF. It supports `hello`,
 `open`, `root`, `submit`, `wait`, `entries`, `abort`, `watch` and `unwatch`, with
-memory or SQLite storage and pinned upstream 1.8.0. The host is not bundled in
+memory or SQLite storage and pinned upstream 1.9.1. The host is not bundled in
 the Python wheel or sdist. The separate `durable` CI matrix covers Linux/macOS
 and Python 3.11/3.14 on Node 22, and is not a required merge gate. The owner
 explicitly chose to leave it out of `required.needs` (Q4); Windows Durable v0 is
-unsupported. `TESTED_PI_DURABLE_VERSION` and `compatibility.json` record 1.8.0.
+unsupported. `TESTED_PI_DURABLE_VERSION` and `compatibility.json` record 1.9.1.
 `scripts/check_durable.py` checks all four manifest/lock pins and that
 constant; coding-agent `--record` preserves the independent Durable record.
 The Latest Pi workflow uploads a non-blocking npm-latest drift report, and
@@ -83,8 +83,8 @@ must not implement agent, storage, or recovery logic. Existing `PiClient` and
 No existing module or class is moved or renamed.
 
 Pin `@earendil-works/pi-durable`, `@earendil-works/pi-ai`,
-`@earendil-works/pi-coding-agent`, and `@earendil-works/chord` to published **1.8.0**, matching upstream commit
-`867444aa64f64a5dd69efe74a620530fa5fd37ea`. Do not use unreleased main APIs.
+`@earendil-works/pi-coding-agent`, and `@earendil-works/chord` to published **1.9.1**, matching upstream commit
+`85d8aa1104042064da11f68c1f77cbd931dbb769`. Do not use unreleased main APIs.
 
 Before upgrading an existing SQLite database, stop its host and back it up.
 Upstream 1.6.0 writes `pi.tool` v4 and `pi.generation` v3 tasks; do not reopen
@@ -97,9 +97,12 @@ those characters; upstream rejection propagates as `PiCommandError`. Existing
 keys containing them cannot be recovered by changing the request ID: that would
 submit different work. Keep the original database with its matching older host
 until the data can be handled safely. To roll back, restore the pre-upgrade backup
-with its matching pinned checkout. The SDK adds no storage migration or downgrade
-logic. Upstream tool-result `durationMs` now measures the whole task lifetime,
-including hooks, parks, crash downtime and reruns, rather than the last execution
+with its matching pinned checkout. Upstream 1.9.0 also migrates `pi.live` to version 4,
+adding the retry backoff start time (`from`); an older pending backoff receives
+`from = at`. Keep the same backup/restore rollback procedure when upgrading from
+1.8.0. The SDK adds no storage migration or downgrade logic. Upstream tool-result
+`durationMs` now measures the whole task lifetime, including hooks, parks, crash
+downtime and reruns, rather than the last execution
 attempt; records written before `startedAt` existed retain the old measure.
 
 Signals, TS extension loading, Python-defined tools, custom tasks, code mode,
