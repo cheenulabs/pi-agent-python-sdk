@@ -7,8 +7,38 @@ Pi 1.0.0. Reviewed update: 2026-10-17, Pi 1.3.0. Reviewed update: 2026-10-23,
 Pi 1.4.0. Reviewed update: 2026-11-09, Pi 1.5.0. Reviewed patch: 2026-11-11,
 Pi 1.5.1. Reviewed patch: 2026-11-12, Pi 1.5.2. Reviewed update: 2026-11-20,
 Pi 1.6.0. Reviewed update: 2026-12-02, Pi 1.7.0. Reviewed update: 2026-12-04,
-Pi 1.8.0. Reviewed update: 2026-12-11, Pi 1.9.1. Historical observations below
+Pi 1.8.0. Reviewed update: 2026-12-11, Pi 1.9.1. Reviewed update: 2026-12-14,
+Pi 1.10.0. Historical observations below
 retain their original version/source; the coverage inventory includes the additions described here.
+
+## Pi 1.10.0 update
+
+Reviewed source is commit
+[`23b38e60d3506a7fefc2b31db65e680f4d7a8350`](https://github.com/earendil-works/pi/tree/23b38e60d3506a7fefc2b31db65e680f4d7a8350).
+Four of 22 fingerprinted files changed. RPC declarations, dispatch, TypeScript
+client, JSONL framing, serializer and message/session shapes are unchanged:
+33 commands, 25 event discriminators, 11 session-entry variants, 44 shared command
+cases and 43 event records. No Python wire fields or parity fixtures need changes.
+
+Reviewed changes and ownership:
+
+- `agent-session.ts`: extension prompt options refresh the selected model before
+  `before_agent_start` and `getSystemPromptOptions()`. This fixes stale model
+  identity without changing RPC responses or event shapes.
+- `extensions/types.ts`: adds pending namespace declarations and accessors. Codemode
+  now waits for pending tools itself and returns no tools from `reachesTools`;
+  extensions registering tools late must declare `pi.registerPendingNamespace()`.
+  This upstream extension migration is not a Python RPC API change; repository
+  fixtures do not depend on the old behavior.
+- Package/changelog: 1.10.0 pins, GPT-6.3 Astra, llama.cpp/Qwen thinking fixes,
+  deferred MCP lookup, prompt/cache identity fixes, path deduplication, disabled
+  startup intro and TUI performance improvements. Models, providers, MCP, extension
+  loading and interactive rendering remain Pi-owned; offline integration does
+  not certify live providers or interactive rendering.
+
+Advance the coding-agent baseline and installation guidance, preserving minimum
+0.85.1 and the independent Durable record. Strict-version users must install
+Pi 1.10.0 separately; Pi 1.9.1 remains allowed as untested by default.
 
 ## Pi 1.9.1 update
 
