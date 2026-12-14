@@ -37,7 +37,7 @@ Reviewed changes and ownership:
   not certify live providers or interactive rendering.
 
 Advance the coding-agent baseline and installation guidance, preserving minimum
-0.85.1 and the independent Durable 1.8.0 record. Strict-version users must install
+0.85.1 and the independent Durable record. Strict-version users must install
 Pi 1.10.0 separately; Pi 1.9.1 remains allowed as untested by default.
 
 ## Pi 1.9.1 update
