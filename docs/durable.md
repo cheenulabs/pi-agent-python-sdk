@@ -63,11 +63,11 @@ node durable-host/src/host.ts
 
 The host accepts JSONL on stdin and shuts down on EOF. It supports `hello`,
 `open`, `root`, `submit`, `wait`, `entries`, `abort`, `watch` and `unwatch`, with
-memory or SQLite storage and pinned upstream 1.9.1. The host is not bundled in
+memory or SQLite storage and pinned upstream 1.10.0. The host is not bundled in
 the Python wheel or sdist. The separate `durable` CI matrix covers Linux/macOS
 and Python 3.11/3.14 on Node 22, and is not a required merge gate. The owner
 explicitly chose to leave it out of `required.needs` (Q4); Windows Durable v0 is
-unsupported. `TESTED_PI_DURABLE_VERSION` and `compatibility.json` record 1.9.1.
+unsupported. `TESTED_PI_DURABLE_VERSION` and `compatibility.json` record 1.10.0.
 `scripts/check_durable.py` checks all four manifest/lock pins and that
 constant; coding-agent `--record` preserves the independent Durable record.
 The Latest Pi workflow uploads a non-blocking npm-latest drift report, and
@@ -83,8 +83,8 @@ must not implement agent, storage, or recovery logic. Existing `PiClient` and
 No existing module or class is moved or renamed.
 
 Pin `@earendil-works/pi-durable`, `@earendil-works/pi-ai`,
-`@earendil-works/pi-coding-agent`, and `@earendil-works/chord` to published **1.9.1**, matching upstream commit
-`85d8aa1104042064da11f68c1f77cbd931dbb769`. Do not use unreleased main APIs.
+`@earendil-works/pi-coding-agent`, and `@earendil-works/chord` to published **1.10.0**, matching upstream commit
+`23b38e60d3506a7fefc2b31db65e680f4d7a8350`. Do not use unreleased main APIs.
 
 Before upgrading an existing SQLite database, stop its host and back it up.
 Upstream 1.6.0 writes `pi.tool` v4 and `pi.generation` v3 tasks; do not reopen
@@ -104,6 +104,11 @@ adding the retry backoff start time (`from`); an older pending backoff receives
 `durationMs` now measures the whole task lifetime, including hooks, parks, crash
 downtime and reruns, rather than the last execution
 attempt; records written before `startedAt` existed retain the old measure.
+Upstream 1.10.0 migrates `pi.tool` tasks to version 5 for pending namespaces;
+older task inputs and checkpoints are preserved by upstream's migration.
+Do not reopen the upgraded database with an older host; use the same
+pre-upgrade backup/restore procedure. Code mode and pending namespace controls
+remain outside this SDK's host protocol.
 
 Signals, TS extension loading, Python-defined tools, custom tasks, code mode,
 compaction controls, forks, multi-client attach, remote transports, and a
@@ -648,4 +653,4 @@ not provided (bring your own host). No live providers are used or certified by
 these tests.
 
 [#116]: https://github.com/cheenulabs/pi-agent-python-sdk/issues/116
-[upstream]: https://github.com/earendil-works/pi/tree/v1.8.0/packages/durable
+[upstream]: https://github.com/earendil-works/pi/tree/v1.10.0/packages/durable

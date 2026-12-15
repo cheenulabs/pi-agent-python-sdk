@@ -1,7 +1,7 @@
 {
   "durable": {
-    "testedVersion": "1.9.1",
-    "upstreamCommit": "85d8aa1104042064da11f68c1f77cbd931dbb769"
+    "testedVersion": "1.10.0",
+    "upstreamCommit": "23b38e60d3506a7fefc2b31db65e680f4d7a8350"
   },
   "minimumVersion": "0.85.1",
   "testedVersion": "1.10.0",
