@@ -34,8 +34,8 @@ tool-result timing changes.
 | Component | Policy |
 |---|---|
 | Python | Package requires 3.11 or newer; Linux CI targets 3.11, 3.12, 3.13, and 3.14 |
-| Pi | Minimum **0.85.1**; recorded tested protocol version **1.10.0** |
-| Node.js | Pi 1.10.0 requires **22.19.0 or newer** |
+| Pi | Minimum **0.85.1**; recorded tested protocol version **1.11.0** |
+| Node.js | Pi 1.11.0 requires **22.19.0 or newer** |
 | Python runtime dependencies | None beyond the standard library |
 | Platforms | CI targets Linux with Python 3.11–3.14; macOS and Windows with Python 3.14 |
 
@@ -44,7 +44,7 @@ version has passed tests. Similarly, successfully launching an untested Pi
 version is not a compatibility certification.
 
 The pinned Pi source is commit
-[`23b38e60d3506a7fefc2b31db65e680f4d7a8350`](https://github.com/earendil-works/pi/tree/23b38e60d3506a7fefc2b31db65e680f4d7a8350).
+[`968e93846beaa5c881d32ed95dd8b7be072e323f`](https://github.com/earendil-works/pi/tree/968e93846beaa5c881d32ed95dd8b7be072e323f).
 The [discovery document](discovery.md) records the upstream types, serializer,
 implementation, and observed runtime behavior used to build the client. The
 package wraps Pi's RPC protocol and is not an official upstream Python SDK.
@@ -141,6 +141,12 @@ change remain Pi-owned. Extensions that register tools late must use
 `pi.registerPendingNamespace()` instead of relying on codemode's `reachesTools`.
 No Python RPC migration is required. See the [source review](discovery.md#pi-1100-update).
 
+Pi 1.11.0 keeps the RPC wire vocabulary unchanged. Missing-tool diagnostics,
+provider defaults, path handling, and retirement of model runtimes after session
+replacement remain Pi-owned. Google thinking/tool-call compatibility options
+pass through as model metadata; no Python RPC migration is required. See the
+[source review](discovery.md#pi-1110-update).
+
 ## Startup version policy
 
 Startup invokes the selected executable with `--version`; it does not contact npm,
@@ -149,7 +155,7 @@ PyPI, GitHub, or another version service. After startup:
 | Selected executable | Behavior |
 |---|---|
 | Recognized version below 0.85.1 | Reject with `PiVersionError` |
-| Exactly 1.10.0 | `pi_version="1.10.0"`, `compatibility="tested"` |
+| Exactly 1.11.0 | `pi_version="1.11.0"`, `compatibility="tested"` |
 | Other recognized version at or above the minimum | Allow by default, with `compatibility="untested"` |
 | Recognized untested version and `strict_version=True` | Reject with `PiVersionError` |
 | Unparseable/custom version output | Reject unless `allow_unknown_version=True` |
