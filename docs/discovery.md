@@ -8,8 +8,38 @@ Pi 1.4.0. Reviewed update: 2026-11-09, Pi 1.5.0. Reviewed patch: 2026-11-11,
 Pi 1.5.1. Reviewed patch: 2026-11-12, Pi 1.5.2. Reviewed update: 2026-11-20,
 Pi 1.6.0. Reviewed update: 2026-12-02, Pi 1.7.0. Reviewed update: 2026-12-04,
 Pi 1.8.0. Reviewed update: 2026-12-11, Pi 1.9.1. Reviewed update: 2026-12-14,
-Pi 1.10.0. Historical observations below
+Pi 1.10.0. Reviewed update: 2026-12-22, Pi 1.11.0. Historical observations below
 retain their original version/source; the coverage inventory includes the additions described here.
+
+## Pi 1.11.0 update
+
+Reviewed source is commit
+[`968e93846beaa5c881d32ed95dd8b7be072e323f`](https://github.com/earendil-works/pi/tree/968e93846beaa5c881d32ed95dd8b7be072e323f).
+Nine of 22 fingerprinted files changed. RPC declarations, dispatch, TypeScript
+client, JSONL framing, serializer and message/session shapes are unchanged:
+33 commands, 25 event discriminators, 11 session-entry variants, 44 shared command
+cases and 43 event records. No Python wire fields or parity fixtures need changes.
+
+Reviewed changes and ownership:
+
+- `agent-session.ts`, `extensions/types.ts`, agent types and loop: active tools
+  may customize missing-tool diagnostics through `directCallError` and
+  `missingToolError`. Provider default-model lookup and agent client attribution
+  remain upstream behavior, not Python RPC methods.
+- `session-manager.ts`: caches the latest session name, invalidating after failed
+  persistence; session-entry shapes and name-clearing semantics are unchanged.
+- `agent-session-runtime.ts`: retires replaced model runtimes and waits for their
+  outstanding credential writes at exit; Python retains Pi's session lifecycle.
+- `compat-schema.ts`: adds Google `thinkingConfig` and `requiresToolCallId`, and
+  clarifies strict-tool and classifier image configuration. Model compatibility
+  data remains opaque JSON; Python does not implement provider policy.
+- Package/changelog: coordinated 1.11.0 pins and minimatch patch; model catalogs,
+  provider defaults, path fixes, rendering and credential fixes remain Pi-owned.
+  Offline tests do not certify live providers or interactive rendering.
+
+Advance the coding-agent baseline and installation guidance, preserving minimum
+0.85.1 and the independent Durable record. Strict-version users must install
+Pi 1.11.0 separately; Pi 1.10.0 remains allowed as untested by default.
 
 ## Pi 1.10.0 update
 

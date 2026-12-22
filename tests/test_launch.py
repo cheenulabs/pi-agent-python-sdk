@@ -93,8 +93,9 @@ def test_explicit_command_argv():
         ("1.7.0", False, False, ("1.7.0", "untested")),
         ("1.8.0", False, False, ("1.8.0", "untested")),
         ("1.9.1", False, False, ("1.9.1", "untested")),
-        ("1.10.0", False, False, ("1.10.0", "tested")),
-        ("1.10.0", True, False, ("1.10.0", "tested")),
+        ("1.10.0", False, False, ("1.10.0", "untested")),
+        ("1.11.0", False, False, ("1.11.0", "tested")),
+        ("1.11.0", True, False, ("1.11.0", "tested")),
         ("custom", False, True, (None, "unknown")),
     ],
 )
@@ -125,6 +126,7 @@ async def test_version_status(version, strict, allow_unknown, expected):
         ("1.6.0", True),
         ("1.7.0", True),
         ("1.9.1", True),
+        ("1.10.0", True),
         ("custom", False),
     ],
 )
