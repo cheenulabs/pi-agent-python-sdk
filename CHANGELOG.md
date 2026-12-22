@@ -4,8 +4,8 @@
 
 ### Changed
 
-- Advance the tested coding-agent baseline to Pi 1.10.0; minimum remains 0.85.1.
-  Strict-version users must install Pi 1.10.0 separately. Extensions registering
+- Advance the tested coding-agent baseline to Pi 1.11.0; minimum remains 0.85.1.
+  Strict-version users must install Pi 1.11.0 separately. Extensions registering
   tools late must use Pi's `registerPendingNamespace()` instead of relying on
   codemode's `reachesTools`. The independent Durable baseline is unchanged.
   Pi owns its settings migrations, telemetry
