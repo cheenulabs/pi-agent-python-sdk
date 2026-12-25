@@ -63,11 +63,11 @@ node durable-host/src/host.ts
 
 The host accepts JSONL on stdin and shuts down on EOF. It supports `hello`,
 `open`, `root`, `submit`, `wait`, `entries`, `abort`, `watch` and `unwatch`, with
-memory or SQLite storage and pinned upstream 1.10.0. The host is not bundled in
+memory or SQLite storage and pinned upstream 1.11.0. The host is not bundled in
 the Python wheel or sdist. The separate `durable` CI matrix covers Linux/macOS
 and Python 3.11/3.14 on Node 22, and is not a required merge gate. The owner
 explicitly chose to leave it out of `required.needs` (Q4); Windows Durable v0 is
-unsupported. `TESTED_PI_DURABLE_VERSION` and `compatibility.json` record 1.10.0.
+unsupported. `TESTED_PI_DURABLE_VERSION` and `compatibility.json` record 1.11.0.
 `scripts/check_durable.py` checks all four manifest/lock pins and that
 constant; coding-agent `--record` preserves the independent Durable record.
 The Latest Pi workflow uploads a non-blocking npm-latest drift report, and
@@ -83,8 +83,8 @@ must not implement agent, storage, or recovery logic. Existing `PiClient` and
 No existing module or class is moved or renamed.
 
 Pin `@earendil-works/pi-durable`, `@earendil-works/pi-ai`,
-`@earendil-works/pi-coding-agent`, and `@earendil-works/chord` to published **1.10.0**, matching upstream commit
-`23b38e60d3506a7fefc2b31db65e680f4d7a8350`. Do not use unreleased main APIs.
+`@earendil-works/pi-coding-agent`, and `@earendil-works/chord` to published **1.11.0**, matching upstream commit
+`968e93846beaa5c881d32ed95dd8b7be072e323f`. Do not use unreleased main APIs.
 
 Before upgrading an existing SQLite database, stop its host and back it up.
 Upstream 1.6.0 writes `pi.tool` v4 and `pi.generation` v3 tasks; do not reopen
@@ -109,6 +109,10 @@ older task inputs and checkpoints are preserved by upstream's migration.
 Do not reopen the upgraded database with an older host; use the same
 pre-upgrade backup/restore procedure. Code mode and pending namespace controls
 remain outside this SDK's host protocol.
+Upstream 1.11.0 changes `Conversation.abort()` to return withdrawn inputs; the
+host still awaits it and returns `{}`, preserving the Python `abort()` contract.
+Its Chord store schema v4 change does not apply to this host's `MemoryStorage`
+or direct `SqliteStorage`; the SQLite schema and migration remain unchanged.
 
 Signals, TS extension loading, Python-defined tools, custom tasks, code mode,
 compaction controls, forks, multi-client attach, remote transports, and a
@@ -653,4 +657,4 @@ not provided (bring your own host). No live providers are used or certified by
 these tests.
 
 [#116]: https://github.com/cheenulabs/pi-agent-python-sdk/issues/116
-[upstream]: https://github.com/earendil-works/pi/tree/v1.10.0/packages/durable
+[upstream]: https://github.com/earendil-works/pi/tree/v1.11.0/packages/durable
