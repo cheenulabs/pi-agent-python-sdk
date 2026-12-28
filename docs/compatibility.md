@@ -34,8 +34,8 @@ tool-result timing changes.
 | Component | Policy |
 |---|---|
 | Python | Package requires 3.11 or newer; Linux CI targets 3.11, 3.12, 3.13, and 3.14 |
-| Pi | Minimum **0.85.1**; recorded tested protocol version **1.11.0** |
-| Node.js | Pi 1.11.0 requires **22.19.0 or newer** |
+| Pi | Minimum **0.85.1**; recorded tested protocol version **1.12.0** |
+| Node.js | Pi 1.12.0 requires **22.19.0 or newer** |
 | Python runtime dependencies | None beyond the standard library |
 | Platforms | CI targets Linux with Python 3.11–3.14; macOS and Windows with Python 3.14 |
 
@@ -44,7 +44,7 @@ version has passed tests. Similarly, successfully launching an untested Pi
 version is not a compatibility certification.
 
 The pinned Pi source is commit
-[`968e93846beaa5c881d32ed95dd8b7be072e323f`](https://github.com/earendil-works/pi/tree/968e93846beaa5c881d32ed95dd8b7be072e323f).
+[`145f6b3a1f9239e82e587ad60a17290227ae1b55`](https://github.com/earendil-works/pi/tree/145f6b3a1f9239e82e587ad60a17290227ae1b55).
 The [discovery document](discovery.md) records the upstream types, serializer,
 implementation, and observed runtime behavior used to build the client. The
 package wraps Pi's RPC protocol and is not an official upstream Python SDK.
@@ -147,6 +147,11 @@ replacement remain Pi-owned. Google thinking/tool-call compatibility options
 pass through as model metadata; no Python RPC migration is required. See the
 [source review](discovery.md#pi-1110-update).
 
+Pi 1.12.0 leaves all 20 fingerprinted protocol/runtime source files unchanged;
+only package metadata and the changelog differ. It updates semver and fixes
+upstream shell timeout reporting and sign-in/install wording. No Python wire
+fields or parity fixtures change. See the [source review](discovery.md#pi-1120-update).
+
 ## Startup version policy
 
 Startup invokes the selected executable with `--version`; it does not contact npm,
@@ -155,7 +160,7 @@ PyPI, GitHub, or another version service. After startup:
 | Selected executable | Behavior |
 |---|---|
 | Recognized version below 0.85.1 | Reject with `PiVersionError` |
-| Exactly 1.11.0 | `pi_version="1.11.0"`, `compatibility="tested"` |
+| Exactly 1.12.0 | `pi_version="1.12.0"`, `compatibility="tested"` |
 | Other recognized version at or above the minimum | Allow by default, with `compatibility="untested"` |
 | Recognized untested version and `strict_version=True` | Reject with `PiVersionError` |
 | Unparseable/custom version output | Reject unless `allow_unknown_version=True` |

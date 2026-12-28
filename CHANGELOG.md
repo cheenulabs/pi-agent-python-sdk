@@ -4,6 +4,10 @@
 
 ### Changed
 
+- Advance the tested coding-agent baseline to Pi 1.12.0; minimum remains 0.85.1.
+  Strict-version users must install Pi 1.12.0 separately. Protocol/runtime source
+  fingerprints are unchanged; no Python RPC migration is required. The
+  independent Durable baseline remains 1.11.0.
 - Advance the tested coding-agent baseline to Pi 1.11.0; minimum remains 0.85.1.
   Strict-version users must install Pi 1.11.0 separately. Extensions registering
   tools late must use Pi's `registerPendingNamespace()` instead of relying on
