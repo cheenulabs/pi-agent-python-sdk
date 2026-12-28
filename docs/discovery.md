@@ -8,8 +8,26 @@ Pi 1.4.0. Reviewed update: 2026-11-09, Pi 1.5.0. Reviewed patch: 2026-11-11,
 Pi 1.5.1. Reviewed patch: 2026-11-12, Pi 1.5.2. Reviewed update: 2026-11-20,
 Pi 1.6.0. Reviewed update: 2026-12-02, Pi 1.7.0. Reviewed update: 2026-12-04,
 Pi 1.8.0. Reviewed update: 2026-12-11, Pi 1.9.1. Reviewed update: 2026-12-14,
-Pi 1.10.0. Reviewed update: 2026-12-22, Pi 1.11.0. Historical observations below
+Pi 1.10.0. Reviewed update: 2026-12-22, Pi 1.11.0. Reviewed update: 2026-12-28,
+Pi 1.12.0. Historical observations below
 retain their original version/source; the coverage inventory includes the additions described here.
+
+## Pi 1.12.0 update
+
+Reviewed source is commit
+[`145f6b3a1f9239e82e587ad60a17290227ae1b55`](https://github.com/earendil-works/pi/tree/145f6b3a1f9239e82e587ad60a17290227ae1b55).
+Only two of 22 fingerprinted files changed: package metadata advances the
+coordinated upstream pins and semver to 7.8.6; the changelog records the ReDoS
+fix, shell timeout reporting correction, and sign-in/install wording changes.
+All 20 protocol/runtime fingerprints are unchanged, including RPC declarations,
+dispatch, TypeScript client, framing, serializer, message/session types and
+provider schemas. No Python wire fields, discovery inventory or parity fixtures
+need changes. Live providers and interactive rendering are not certified by
+these offline checks.
+
+Advance the coding-agent baseline and installation guidance, preserving minimum
+0.85.1 and the independent Durable record. Strict-version users must install
+Pi 1.12.0 separately; Pi 1.11.0 remains allowed as untested by default.
 
 ## Pi 1.11.0 update
 
