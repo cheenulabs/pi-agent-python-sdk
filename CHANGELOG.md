@@ -4,10 +4,12 @@
 
 ### Changed
 
+- Advance the independent experimental Durable baseline and all four host pins
+  to Pi 1.12.0. Upstream fixes compaction output limits and shell timeout details;
+  the SDK host protocol and SQLite/task schema versions are unchanged.
 - Advance the tested coding-agent baseline to Pi 1.12.0; minimum remains 0.85.1.
   Strict-version users must install Pi 1.12.0 separately. Protocol/runtime source
-  fingerprints are unchanged; no Python RPC migration is required. The
-  independent Durable baseline remains 1.11.0.
+  fingerprints are unchanged; no Python RPC migration is required.
 - Advance the tested coding-agent baseline to Pi 1.11.0; minimum remains 0.85.1.
   Strict-version users must install Pi 1.11.0 separately. Extensions registering
   tools late must use Pi's `registerPendingNamespace()` instead of relying on
